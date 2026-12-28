@@ -1,0 +1,42 @@
+#!/bin/bash
+# Stands in for GitHub's program gh in the trials. Everything stays in the folder $STAND_IN: nothing reaches GitHub.
+# REFUSE="actions" makes it refuse that setting. REFUSE="answer" creates a repository, but the answer gets lost.
+set -u
+W="${STAND_IN:?}"; mkdir -p "$W/repos"; echo "gh $*" >> "$W/calls"
+OWNER=ana
+if [ "${1:-}" = auth ]; then [ "${2:-}" != git-credential ] || exit 0; echo "Logged in to github.com account $OWNER"; exit 0; fi
+if [ "${1:-} ${2:-}" = "repo create" ]; then
+  full="$3"; v=private; about=""; shift 3
+  while [ $# -gt 0 ]; do case "$1" in --public) v=public ;; --private) v=private ;; --description) about="$2"; shift ;; *) echo "stand-in: unknown $1" >&2; exit 1 ;; esac; shift; done
+  f="$W/repos/${full#*/}"; [ ! -e "$f.json" ] || { echo "Name already exists" >&2; exit 1; }
+  git init -q --bare -b main "$W/git/$full.git"
+  jq -n --arg v $v --arg d "$about" --arg n "$full" '{full_name:$n,visibility:$v,description:$d,allow_squash_merge:true,allow_merge_commit:true,allow_rebase_merge:true,delete_branch_on_merge:false,has_issues:true,has_wiki:true,actions:true,rulesets:[],security_and_analysis:{secret_scanning:{status:"disabled"},secret_scanning_push_protection:{status:"disabled"}}}' > "$f.json"
+  [ "${REFUSE:-}" != answer ] || { echo "timeout" >&2; exit 1; }
+  echo "https://github.com/$full"; exit 0
+fi
+[ "${1:-}" = api ] || { echo "stand-in: gh $* isn't there" >&2; exit 1; }
+shift; m=GET; q=.; path=""; fields=(); input=""
+while [ $# -gt 0 ]; do case "$1" in -X|--method) m="$2"; shift ;; --jq|-q) q="$2"; shift ;; -F|-f) fields+=("$2"); shift ;; --input) input="$2"; shift ;; *) path="${1#/}" ;; esac; shift; done
+say() { jq -r "$q"; }
+case "$path" in
+  user) echo "{\"login\":\"$OWNER\",\"id\":1234}" | say; exit ;;
+  licenses/*) jq -n '{body:"MIT License\n\nCopyright (c) [year] [fullname]\n\nPermission is hereby granted ..."}' | say; exit ;;
+esac
+rest="${path#repos/$OWNER/}"; name="${rest%%/*}"; part="${rest#"$name"}"; f="$W/repos/$name.json"
+[ -f "$f" ] || { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }
+change() { jq "$@" "$f" > "$f.new" && mv "$f.new" "$f"; }
+case "$m $part" in
+  "GET ") say < "$f" ;;
+  "PATCH ") for x in "${fields[@]}"; do k="${x%%=*}"; v="${x#*=}"; case "$k" in
+      security*) k="${k#*\[}"; change --arg k "${k%%\]*}" --arg v "$v" '.security_and_analysis[$k].status=$v' ;;
+      *) change --arg k "$k" --argjson v "$v" '.[$k]=$v' ;; esac; done ;;
+  "PUT /actions/permissions") [ "${REFUSE:-}" != actions ] || { echo "gh: Forbidden (HTTP 403)" >&2; exit 1; }; change --argjson v "${fields[0]#*=}" '.actions=$v' ;;
+  "GET /actions/permissions") jq '{enabled:.actions}' "$f" | say ;;
+  "GET /rulesets") jq .rulesets "$f" | say ;;
+  "POST /rulesets") change --slurpfile r "$input" '.rulesets+=[$r[0]+{id:1}]' ;;
+  "GET /rules/branches/main") jq '[.rulesets[].rules[]]' "$f" | say ;;
+  "GET /collaborators") echo "[{\"login\":\"$OWNER\"}]" | say ;;
+  "GET /invitations") echo "[]" | say ;;
+  "GET /commits/"*) echo "{\"sha\":\"$(git -C "$W/git/$OWNER/$name.git" rev-parse "${part##*/}^{commit}")\"}" | say ;;
+  *) echo "stand-in: $m $path isn't there" >&2; exit 1 ;;
+esac

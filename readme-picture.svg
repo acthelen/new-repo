@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+<title>A chat with an agent: Set up a repository for my recipes. The agent answers with a list, private, named recipes, and asks: Shall I create it? The person says yes. SKILL.md has two rules: 1, private unless they say otherwise, and 2, changes only through pull requests. The result is the new repository on GitHub: recipes, marked Private, with README.md, AGENTS.md, which holds rule 2, and .gitignore.</title>
+<!-- What a text looks like, once for each role. Same role, same class, in every window -->
+<style>
+.heading { font: 700 24px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #55636e; }
+.window-title { font: 600 20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #55636e; }
+.message { font: 500 20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #e8e6df; }
+.title { font: 700 22px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #1d2730; }
+.rule { font: 600 19px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #1d2730; }
+.number { font: 700 17px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #fffdf8; }
+.note { font: 400 18px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #55636e; }
+.link { font: 600 19px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #0969da; }
+.repo { font: 600 21px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #0969da; }
+.badge { font: 500 16px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #1f2328; }
+</style>
+<!-- The paper behind it, so that it reads on a white page and on a dark one -->
+<rect x="1" y="1" width="958" height="558" rx="18" fill="#f4f1ea" stroke="#cfd3d0" stroke-width="2"/>
+<text class="heading" x="246" y="48" text-anchor="middle">You ask</text>
+<text class="heading" x="714" y="48" text-anchor="middle">You get</text>
+
+<!-- Left: the chat -->
+<rect x="32" y="72" width="428" height="456" rx="12" fill="#171d23" stroke="#cfd3d0" stroke-width="2"/>
+<path d="M32 114V84a12 12 0 0 1 12-12H448a12 12 0 0 1 12 12V114Z" fill="#ebe7dd" stroke="#cfd3d0" stroke-width="2"/>
+<g fill="#9db2bd"><circle cx="54" cy="93" r="6"/><circle cx="74" cy="93" r="6"/><circle cx="94" cy="93" r="6"/></g>
+<text class="window-title" x="246" y="100" text-anchor="middle">Agent</text>
+<rect x="112" y="136" width="328" height="112" rx="12" fill="#2b3741"/>
+<text class="message" x="130" y="170">/new-repo</text>
+<text class="message" x="130" y="198">set up a repository</text>
+<text class="message" x="130" y="226">for my recipes</text>
+<rect x="52" y="272" width="340" height="150" rx="12" fill="none" stroke="#3b4852" stroke-width="2"/>
+<text class="message" x="70" y="306">Name: recipes</text>
+<text class="message" x="70" y="334">Who sees it: only you</text>
+<text class="message" x="70" y="362">Who merges: you</text>
+<text class="message" x="70" y="400">Shall I create it?</text>
+<rect x="350" y="446" width="90" height="56" rx="12" fill="#2b3741"/>
+<text class="message" x="395" y="481" text-anchor="middle">Yes</text>
+
+<path d="M470 300H490M482 292L490 300L482 308" fill="none" stroke="#55636e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- Right, above: the skill file -->
+<rect x="500" y="72" width="428" height="184" rx="12" fill="#fffdf8" stroke="#cfd3d0" stroke-width="2"/>
+<path d="M500 114V84a12 12 0 0 1 12-12H916a12 12 0 0 1 12 12V114Z" fill="#ebe7dd" stroke="#cfd3d0" stroke-width="2"/>
+<g fill="#9db2bd"><circle cx="522" cy="93" r="6"/><circle cx="542" cy="93" r="6"/><circle cx="562" cy="93" r="6"/></g>
+<text class="window-title" x="714" y="100" text-anchor="middle">SKILL.md</text>
+<rect x="548" y="134" width="352" height="42" rx="8" fill="#dcefd9"/>
+<text class="rule" x="566" y="162">Private unless you say public</text>
+<circle cx="532" cy="155" r="13" fill="#2a6e37" stroke="#fffdf8" stroke-width="2"/><text class="number" x="532" y="161" text-anchor="middle">1</text>
+<rect x="548" y="188" width="352" height="42" rx="8" fill="#dcefd9"/>
+<text class="rule" x="566" y="216">Changes only by pull request</text>
+<circle cx="532" cy="209" r="13" fill="#2a6e37" stroke="#fffdf8" stroke-width="2"/><text class="number" x="532" y="215" text-anchor="middle">2</text>
+
+<!-- Right, below: the new repository, as GitHub shows it -->
+<rect x="500" y="276" width="428" height="252" rx="12" fill="#fffdf8" stroke="#cfd3d0" stroke-width="2"/>
+<path d="M500 318V288a12 12 0 0 1 12-12H916a12 12 0 0 1 12 12V318Z" fill="#ebe7dd" stroke="#cfd3d0" stroke-width="2"/>
+<g fill="#9db2bd"><circle cx="522" cy="297" r="6"/><circle cx="542" cy="297" r="6"/><circle cx="562" cy="297" r="6"/></g>
+<text class="window-title" x="714" y="304" text-anchor="middle">GitHub</text>
+<rect x="502" y="319" width="424" height="196" fill="#ffffff"/>
+<text class="repo" x="520" y="352">ana / recipes</text>
+<rect x="652" y="332" width="78" height="28" rx="14" fill="#dcefd9" stroke="#2a6e37"/><text class="badge" x="691" y="352" text-anchor="middle">Private</text>
+<circle cx="752" cy="346" r="13" fill="#2a6e37" stroke="#fffdf8" stroke-width="2"/><text class="number" x="752" y="352" text-anchor="middle">1</text>
+<rect x="520" y="372" width="388" height="140" rx="6" fill="#ffffff" stroke="#d1d9e0"/>
+<path d="M536 389h9l5 5v13h-14z" fill="none" stroke="#59636e" stroke-width="1.6"/><text class="link" x="562" y="404">README.md</text><text class="note" x="690" y="404">what this is</text>
+<path d="M520 420H908" stroke="#d1d9e0"/>
+<path d="M536 435h9l5 5v13h-14z" fill="none" stroke="#59636e" stroke-width="1.6"/><text class="link" x="562" y="450">AGENTS.md</text><text class="note" x="690" y="450">the rules</text>
+<circle cx="790" cy="444" r="13" fill="#2a6e37" stroke="#fffdf8" stroke-width="2"/><text class="number" x="790" y="450" text-anchor="middle">2</text>
+<path d="M520 466H908" stroke="#d1d9e0"/>
+<path d="M536 481h9l5 5v13h-14z" fill="none" stroke="#59636e" stroke-width="1.6"/><text class="link" x="562" y="496">.gitignore</text><text class="note" x="690" y="496">no .DS_Store, no keys</text>
+</svg>
