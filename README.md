@@ -2,10 +2,6 @@
 
 <h3 align="center">Sets up a new repository with standard settings, files and rules.</h3>
 
-<p align="center">
-<img src="readme-picture.svg" width="960" alt="A chat with an agent: Set up a repository for my recipes. The agent answers with a list, private, named recipes, and asks: Shall I create it? The person says yes. SKILL.md has two rules: 1, private unless they say otherwise, and 2, changes only through pull requests. The result is the new repository on GitHub: recipes, marked Private, with README.md, AGENTS.md, which holds rule 2, and .gitignore.">
-</p>
-
 Every new repository begins with the same small chores: make it private, turn off what you don't use,
 protect the main branch, write the rules for your agents. Each time a bit is forgotten, and no two turn out alike.
 
