@@ -1,6 +1,7 @@
 ---
 name: new-repo
 description: "Sets up a new GitHub repository with standard settings, files and rules. Use only when the user says 'set up a new repository for my recipes' or 'create a repo for this project'. Not for changing a repository that is there already."
+license: MIT
 ---
 
 # new-repo
